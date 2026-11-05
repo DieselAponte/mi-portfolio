@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { ApertureAsciiLogo } from "../ApertureAsciiLogo";
 import { ApertureTurretAscii } from "../ApertureTurretAscii";
 import { BackgroundTransmissions } from "../BackgroundTransmissions";
+import { useLanguage } from "../../../i18n";
+import { guestbookLocaleEs } from "../../locales/es";
+import { guestbookLocaleEn } from "../../locales/en";
 
 const DRAFT_PHRASE_1 = "Hola, me preguntaba ...";
 const DRAFT_PHRASE_2 = "Lo que hiciste fue ...";
@@ -285,6 +288,8 @@ export const HeaderTitle = () => {
 
   const isExpresateTyping = step === "EXPRESATE_TYPING";
   const isSubtitleTyping = step === "SUBTITLE_TYPING";
+  const { t } = useLanguage();
+  const guestbookT = t({ es: guestbookLocaleEs, en: guestbookLocaleEn });
 
   return (
     <header className="relative w-full overflow-hidden border-b border-dashed border-amber-500/30 pt-2 sm:pt-3 pb-8 sm:pb-10">
@@ -348,7 +353,7 @@ export const HeaderTitle = () => {
           {/* Metadata Pill */}
           <div className="mt-3 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-500/70">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-            <span>CALIBRATION PROTOCOL // EXP_REF: #04b8</span>
+            <span>{guestbookT.header.activeProtocol}</span>
           </div>
         </div>
 

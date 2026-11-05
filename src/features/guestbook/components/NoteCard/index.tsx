@@ -85,7 +85,7 @@ export const NoteCard = ({ note, index }: NoteCardProps) => {
             <span>[#LOG_{String(index + 1).padStart(2, "0")}]</span>
           </span>
           <span className="text-[10px] text-amber-500/60">
-            // {formatDate(note.created_at)}
+            {formatDate(note.created_at)}
           </span>
         </div>
 

@@ -10,6 +10,9 @@ import { BodyNotes } from "./BodyNotes";
 import { HeaderTitle } from "./HeaderTitle";
 import { PopupCreateNote } from "./PopupCreateNote";
 import { DashedFrame } from "./DashedFrame";
+import { useLanguage } from "../../i18n";
+import { guestbookLocaleEs } from "../locales/es";
+import { guestbookLocaleEn } from "../locales/en";
 
 export default function GuestbookContainer() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -17,15 +20,17 @@ export default function GuestbookContainer() {
   const { notes, isLoading, isSubmitting, error, addNote } = useGuestbook({
     limit: 12,
   });
+  const { t } = useLanguage();
+  const guestbookT = t({ es: guestbookLocaleEs, en: guestbookLocaleEn });
 
   const statusMessage = useMemo(() => {
     if (!error) return null;
     return (
       <div className="border border-dashed border-amber-500/60 bg-amber-950/20 px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
-        [ AVISO: FEED EN MODO OFFLINE // DESPLEGANDO REGISTROS EN CACHÉ ]
+        {guestbookT.feed.offlineWarning}
       </div>
     );
-  }, [error]);
+  }, [error, guestbookT]);
 
   const handleSubmit = async (note: GuestbookNoteInsert) => {
     await addNote(note);
@@ -50,7 +55,7 @@ export default function GuestbookContainer() {
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-amber-500/80">
               <span className="inline-block h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
               <span>
-                [ TERMINAL ONLINE // REGISTROS: {notes.length} ]
+                {guestbookT.feed.terminalStatus} · {notes.length} {guestbookT.feed.recordsCount}
               </span>
             </div>
 
@@ -67,7 +72,7 @@ export default function GuestbookContainer() {
 
           {!user && !isLoading && (
             <div className="mt-6 border border-dashed border-amber-500/40 bg-amber-950/15 px-4 py-2.5 text-center font-mono text-xs uppercase tracking-[0.2em] text-amber-500/90">
-              [ ACCESO IDENTIFICADO REQUERIDO PARA TRANSMITIR UN MENSAJE // INICIA SESIÓN CON GITHUB O GOOGLE ARRIBA ]
+              {guestbookT.feed.authRequired}
             </div>
           )}
 

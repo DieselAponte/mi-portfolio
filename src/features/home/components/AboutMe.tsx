@@ -2,12 +2,18 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useLanguage } from "../../i18n";
+import { homeLocaleEs } from "../locales/es";
+import { homeLocaleEn } from "../locales/en";
 
 interface AboutMeProps {
   imageUrl?: string | null;
 }
 
 export const AboutMe = ({ imageUrl }: AboutMeProps) => {
+  const { t } = useLanguage();
+  const homeT = t({ es: homeLocaleEs, en: homeLocaleEn });
+
   return (
     <div className="mx-auto w-full max-w-6xl">
       <motion.div
@@ -40,31 +46,26 @@ export const AboutMe = ({ imageUrl }: AboutMeProps) => {
             )}
           </div>
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.4em] text-aperture-blue">
-            (About me)
+            {homeT.about.tag}
           </p>
         </div>
 
         <div className="space-y-6 text-white">
           <h2 className="text-3xl font-semibold sm:text-4xl">
-            I am a software engineer driven by a passion for turning ideas into
-            clean, intuitive digital experiences.
+            {homeT.about.heading}
           </h2>
           <p className="text-sm leading-7 text-zinc-300 sm:text-base">
-            I specialize in building full-stack experiences with a focus on
-            strong information architecture, animation systems, and reliable
-            backend services. My work blends technical precision with
-            human-centered design, ensuring every interaction feels deliberate
-            and every build stays scalable.
+            {homeT.about.description}
           </p>
           <div className="flex flex-wrap gap-3">
             <span className="rounded-full border border-aperture-gray/70 px-4 py-2 text-[11px] font-mono uppercase tracking-[0.3em] text-aperture-yellow">
-              System Design
+              {homeT.about.pills.systemDesign}
             </span>
             <span className="rounded-full border border-aperture-gray/70 px-4 py-2 text-[11px] font-mono uppercase tracking-[0.3em] text-aperture-blue">
-              Motion Direction
+              {homeT.about.pills.motionDirection}
             </span>
             <span className="rounded-full border border-aperture-gray/70 px-4 py-2 text-[11px] font-mono uppercase tracking-[0.3em] text-aperture-orange">
-              Product Strategy
+              {homeT.about.pills.productStrategy}
             </span>
           </div>
         </div>

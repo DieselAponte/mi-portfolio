@@ -42,7 +42,7 @@ export const ApertureTurretAscii = ({ className = "" }: ApertureTurretAsciiProps
         {ASCII_SENTRY_TURRET}
       </pre>
       <div className="mt-2.5 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.28em] text-amber-500/80">
-        <span>[ SENTRY // TURRET_V2 ]</span>
+        <span>SENTRY TURRET</span>
       </div>
     </div>
   );

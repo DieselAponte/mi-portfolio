@@ -48,10 +48,6 @@ export default function Experience({ data }: { data: ExperiencePublication[] }) 
 
 			<div className="space-y-8">
 				<div className="space-y-4">
-					<p className="font-mono text-xs uppercase tracking-[0.45em] text-aperture-blue">
-						<span className="md:hidden">Level 03 // </span>
-						Division // Professional
-					</p>
 					<h3
 						className="text-3xl font-black text-white sm:text-4xl"
 						style={{ fontFamily: "DIN, Helvetica, Arial, sans-serif" }}

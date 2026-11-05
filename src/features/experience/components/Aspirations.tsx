@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useCustomTypewriter } from "../hooks/useCustomTypewriter";
-
-const primaryText =
-	"The next phase is about building interfaces that feel honest, resilient, and human. I am focused on systems that scale without losing craft, and visuals that carry clear intent.";
-
-const secondaryText = "I'll update you about it";
+import { useLanguage } from "../../i18n";
+import { experienceLocaleEs } from "../locales/es";
+import { experienceLocaleEn } from "../locales/en";
 
 interface AspirationsProps {
 	backgroundImage?: string;
@@ -15,6 +13,9 @@ interface AspirationsProps {
 export default function Aspirations({
 	backgroundImage = "/images/portal-ending.jpg",
 }: AspirationsProps) {
+	const { t } = useLanguage();
+	const expT = t({ es: experienceLocaleEs, en: experienceLocaleEn });
+
 	const [cycle, setCycle] = useState(0);
 	const loopTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -36,12 +37,12 @@ export default function Aspirations({
 	}, []);
 
 	const primary = useCustomTypewriter({
-		text: primaryText,
+		text: expT.aspirations.primaryText,
 		speed: 28,
 		resetSignal: cycle,
 	});
 	const secondary = useCustomTypewriter({
-		text: secondaryText,
+		text: expT.aspirations.secondaryText,
 		speed: 56,
 		startDelay: 1000,
 		enabled: primary.isComplete,
@@ -70,14 +71,11 @@ export default function Aspirations({
 
 			<div className="relative mx-auto flex min-h-screen w-full max-w-5xl items-center px-6 py-24">
 				<div className="space-y-6">
-					<p className="font-mono text-xs uppercase tracking-[0.5em] text-aperture-blue">
-						Final // Aspirations
-					</p>
 					<h2
 						className="text-3xl font-black text-[#f0f0f0] sm:text-5xl"
 						style={{ fontFamily: "DIN, Helvetica, Arial, sans-serif" }}
 					>
-						The ending is just a checkpoint
+						{expT.aspirations.title}
 					</h2>
 					<div className="max-w-2xl space-y-4 rounded-2xl border border-white/10 bg-black/45 p-6 backdrop-blur">
 						<p className="font-mono text-sm leading-7 text-[#f0f0f0] sm:text-base">

@@ -85,7 +85,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
         <header className="space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-aperture-blue/50 bg-aperture-blue/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.25em] text-aperture-blue shadow-[0_0_12px_rgba(86,204,242,0.2)]">
-              Caso de Estudio // Aperture Labs
+              Caso de Estudio
             </span>
             <span className="font-mono text-xs text-zinc-500">
               {formatDate(project.date)}
@@ -171,7 +171,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-aperture-blue" />
                 <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-aperture-blue">
-                  01 // Contexto y Solución Arquitectónica
+                  01. Contexto y Solución Arquitectónica
                 </h2>
               </div>
 
@@ -215,7 +215,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-aperture-yellow" />
                 <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-aperture-yellow">
-                  02 // Usuarios Objetivo y Propuesta de Valor
+                  02. Usuarios Objetivo y Propuesta de Valor
                 </h2>
               </div>
 
@@ -270,7 +270,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
               <div className="flex items-center gap-2">
                 <Cpu className="h-4 w-4 text-aperture-blue" />
                 <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-aperture-blue">
-                  03 // Decisiones de Ingeniería y Retos Técnicos
+                  03. Decisiones de Ingeniería y Retos Técnicos
                 </h2>
               </div>
 
@@ -323,7 +323,7 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 text-emerald-400" />
                 <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-emerald-400">
-                  04 // Impacto Medible y Aprendizajes
+                  04. Impacto Medible y Aprendizajes
                 </h2>
               </div>
 

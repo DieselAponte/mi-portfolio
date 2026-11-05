@@ -1,7 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
+import { useLanguage } from "../../../i18n";
+import { projectsLocaleEs } from "../../locales/es";
+import { projectsLocaleEn } from "../../locales/en";
 const GithubIcon = ({ className = "h-4 w-4" }: { className?: string }) => (
   <svg
     viewBox="0 0 24 24"
@@ -85,6 +90,9 @@ export const ProjectsList = ({
   filterKey,
   onLoadMore,
 }: ProjectsListProps) => {
+  const { t } = useLanguage();
+  const projectsT = t({ es: projectsLocaleEs, en: projectsLocaleEn });
+
   if (isLoading) {
     return <ProjectSkeleton />;
   }
@@ -93,10 +101,10 @@ export const ProjectsList = ({
     return (
       <section className="rounded-2xl border border-aperture-gray/60 bg-aperture-dark/40 px-6 py-12 text-center">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-aperture-yellow">
-          Testing Tracks // Feed Status
+          {projectsT.list.feedStatus}
         </p>
         <p className="mt-3 text-sm text-zinc-300">
-          Actualmente no hay proyectos disponibles que coincidan con la sección o los filtros activos.
+          {projectsT.list.emptyProjects}
         </p>
       </section>
     );
@@ -106,13 +114,13 @@ export const ProjectsList = ({
     <section className="rounded-3xl border border-aperture-gray/60 bg-aperture-dark/40 p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="text-xl font-semibold text-white">Testing Tracks</h3>
+          <h3 className="text-xl font-semibold text-white">{projectsT.list.tracksTitle}</h3>
           <p className="text-xs font-mono uppercase tracking-[0.3em] text-zinc-400">
-            Live project feed
+            {projectsT.list.tracksSubtitle}
           </p>
         </div>
         <span className="text-xs font-mono uppercase tracking-[0.35em] text-aperture-blue">
-          Status: Online
+          {projectsT.list.statusOnline}
         </span>
       </div>
 
@@ -215,7 +223,7 @@ export const ProjectsList = ({
             {isLoadingMore ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : null}
-            Load More
+            {projectsT.list.loadMore}
             <span className="text-xs">-&gt;</span>
           </button>
         </div>

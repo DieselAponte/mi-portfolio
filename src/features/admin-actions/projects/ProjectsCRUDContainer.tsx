@@ -231,7 +231,7 @@ export const ProjectsCRUDContainer = ({ projects }: ProjectsCRUDContainerProps) 
           </Link>
           <div className="text-center">
             <p className="font-mono text-xs uppercase tracking-[0.5em] text-aperture-yellow">
-              Admin // Projects Module
+              Módulo de Proyectos
             </p>
             <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl">
               GESTIÓN DE PROYECTOS

@@ -33,10 +33,6 @@ export default function CurrentlyWorkingOn({ data }: { data: ProjectPublication 
 
 			<div className="space-y-8">
 				<div className="space-y-4">
-					<p className="font-mono text-xs uppercase tracking-[0.45em] text-aperture-blue">
-						<span className="md:hidden">Level 02 // </span>
-						Division // Active Development
-					</p>
 					<h3
 						className="text-3xl font-black text-white sm:text-4xl"
 						style={{ fontFamily: "DIN, Helvetica, Arial, sans-serif" }}

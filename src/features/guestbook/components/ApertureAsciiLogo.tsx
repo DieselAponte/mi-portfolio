@@ -38,7 +38,7 @@ export const ApertureAsciiLogo = ({ className = "" }: ApertureAsciiLogoProps) =>
         {ASCII_APERTURE_LOGO}
       </pre>
       <div className="mt-2.5 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.3em] text-amber-500/80">
-        <span>[ APERTURE // SYS_01 ]</span>
+        <span>APERTURE SCIENCE</span>
       </div>
     </div>
   );

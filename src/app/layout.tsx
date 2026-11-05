@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Playfair_Display, Oswald, Raleway } from "next/font/
 import "./globals.css";
 import CentralNavBar from "../components/navigation/CentralNavBar";
 import { AuthProvider } from "../components/providers/AuthProvider";
+import { LanguageProvider, LanguageToggleSwitch } from "../features/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,8 +48,11 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <AuthProvider>
-          <CentralNavBar />
-          {children}
+          <LanguageProvider>
+            <LanguageToggleSwitch />
+            <CentralNavBar />
+            {children}
+          </LanguageProvider>
         </AuthProvider>
       </body>
     </html>

@@ -4,8 +4,14 @@ import { Canvas } from "@react-three/fiber";
 import { Bloom, EffectComposer, Noise } from "@react-three/postprocessing";
 import { Suspense } from "react";
 import { WheatleyModel } from "./WheatleyModel";
+import { useLanguage } from "../../../i18n";
+import { homeLocaleEs } from "../../locales/es";
+import { homeLocaleEn } from "../../locales/en";
 
 export const HeroSection = () => {
+  const { t } = useLanguage();
+  const homeT = t({ es: homeLocaleEs, en: homeLocaleEn });
+
   return (
     <div className="relative h-screen w-full overflow-hidden bg-[#0a0a0c]">
       <Canvas
@@ -37,19 +43,16 @@ export const HeroSection = () => {
 
       <div className="pointer-events-none absolute inset-0 flex items-center">
         <div className="mx-auto w-full max-w-6xl px-6">
-          <p className="font-mono text-xs uppercase tracking-[0.4em] text-[#56ccf2]">
-            Aperture Archive // Subject 01
-          </p>
-          <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl md:text-7xl">
+          <h1 className="text-4xl font-black text-white sm:text-5xl md:text-7xl">
             DIESEL AUGUSTO
             <br />
             APONTE QUISPE
           </h1>
           <p className="mt-3 text-xl font-semibold text-[#f2994a] sm:text-2xl">
-            Full-Stack Developer
+            {homeT.hero.role}
           </p>
           <p className="mt-8 max-w-xl font-mono text-sm text-zinc-300 sm:text-base">
-            &quot;Innovacion tecnologica para el presente y el futuro&quot;
+            &quot;{homeT.hero.quote}&quot;
           </p>
         </div>
       </div>

@@ -1,5 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "../../i18n";
+import { sharedLocaleEs } from "../../shared/locales/es";
+import { sharedLocaleEn } from "../../shared/locales/en";
+import { homeLocaleEs } from "../locales/es";
+import { homeLocaleEn } from "../locales/en";
 
 interface FooterLinkItem {
   label: string;
@@ -7,33 +14,36 @@ interface FooterLinkItem {
   external?: boolean;
 }
 
-const footerLinkGroups: Record<string, FooterLinkItem[]> = {
-  Navegación: [
-    { label: "Home", href: "/" },
-    { label: "Experience", href: "/experience" },
-    { label: "Projects", href: "/projects" },
-    { label: "Blog", href: "/blog" },
-    { label: "Guestbook", href: "/guestbook" },
-  ],
-  Secciones: [
-    { label: "What I Do", href: "/#what-i-do" },
-    { label: "Cases of Study", href: "/#cases" },
-    { label: "About Me", href: "/#about" },
-    { label: "Book a Call", href: "/book-a-call" },
-  ],
-  Contacto: [
-    { label: "Agendar Llamada", href: "/book-a-call" },
-    { label: "Mensaje Directo", href: "/#contact" },
-    { label: "GitHub", href: "https://github.com/apontedev", external: true },
-  ],
-};
-
 export interface FooterProps {
   className?: string;
 }
 
 export const Footer = ({ className = "" }: FooterProps) => {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
+  const sharedT = t({ es: sharedLocaleEs, en: sharedLocaleEn });
+  const homeT = t({ es: homeLocaleEs, en: homeLocaleEn });
+
+  const footerLinkGroups: Record<string, FooterLinkItem[]> = {
+    [t({ es: "Navegación", en: "Navigation" })]: [
+      { label: sharedT.nav.home, href: "/" },
+      { label: sharedT.nav.experience, href: "/experience" },
+      { label: sharedT.nav.projects, href: "/projects" },
+      { label: sharedT.nav.blog, href: "/blog" },
+      { label: sharedT.nav.guestbook, href: "/guestbook" },
+    ],
+    [t({ es: "Secciones", en: "Sections" })]: [
+      { label: homeT.whatIDo.title, href: "/#what-i-do" },
+      { label: homeT.casesOfStudy.title, href: "/#cases" },
+      { label: homeT.about.tag, href: "/#about" },
+      { label: sharedT.nav.bookACall, href: "/book-a-call" },
+    ],
+    [t({ es: "Contacto", en: "Contact" })]: [
+      { label: sharedT.nav.bookACall, href: "/book-a-call" },
+      { label: homeT.bookACall.formTitle, href: "/#contact" },
+      { label: "GitHub", href: "https://github.com/apontedev", external: true },
+    ],
+  };
 
   return (
     <footer
@@ -57,7 +67,7 @@ export const Footer = ({ className = "" }: FooterProps) => {
                 Aperture Division
               </p>
               <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400">
-                Full-Stack Developer
+                {homeT.hero.role}
               </p>
             </div>
           </div>
@@ -98,10 +108,10 @@ export const Footer = ({ className = "" }: FooterProps) => {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-aperture-gray/40 pt-6 text-center sm:flex-row sm:text-left">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">
-            © {currentYear} Diesel Aponte. All rights reserved
+            © {currentYear} Diesel Aponte. {sharedT.footer.rights}
           </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-600">
-            Aperture Science Portfolio Stack
+            {sharedT.footer.systemStatus}
           </p>
         </div>
       </div>

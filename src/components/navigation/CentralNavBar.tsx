@@ -6,20 +6,14 @@ import { usePathname } from "next/navigation";
 import { useGuestbookAuth } from "../../features/guestbook/hooks/useGuestbookAuth";
 import { LogOut, User as UserIcon, ChevronDown } from "lucide-react";
 import Image from "next/image";
+import { useLanguage } from "../../features/i18n";
+import { sharedLocaleEs } from "../../features/shared/locales/es";
+import { sharedLocaleEn } from "../../features/shared/locales/en";
 
 interface NavItem {
   label: string;
   href: string;
 }
-
-const ALL_NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Experience", href: "/experience" },
-  { label: "Projects", href: "/projects" },
-  { label: "Blog", href: "/blog" },
-  { label: "Book a Call", href: "/book-a-call" },
-  { label: "Guestbook", href: "/guestbook" },
-];
 
 const joinClassNames = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(" ");
@@ -34,9 +28,23 @@ const isActivePath = (pathname: string, href: string) => {
 export default function CentralNavBar() {
   const pathname = usePathname();
   const { user, isLoading, signOut } = useGuestbookAuth();
+  const { t } = useLanguage();
+  const sharedT = t({ es: sharedLocaleEs, en: sharedLocaleEn });
+
+  const allNavItems: NavItem[] = useMemo(
+    () => [
+      { label: sharedT.nav.home, href: "/" },
+      { label: sharedT.nav.experience, href: "/experience" },
+      { label: sharedT.nav.projects, href: "/projects" },
+      { label: sharedT.nav.blog, href: "/blog" },
+      { label: sharedT.nav.bookACall, href: "/book-a-call" },
+      { label: sharedT.nav.guestbook, href: "/guestbook" },
+    ],
+    [sharedT]
+  );
 
   // Dynamic Priority+ Navigation state
-  const [visibleCount, setVisibleCount] = useState<number>(ALL_NAV_ITEMS.length);
+  const [visibleCount, setVisibleCount] = useState<number>(6);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,13 +61,13 @@ export default function CentralNavBar() {
 
       // 1. Measure widths from the offscreen measurement strip
       const hiddenChildren = measureContainerRef.current.children;
-      for (let i = 0; i < ALL_NAV_ITEMS.length; i++) {
+      for (let i = 0; i < allNavItems.length; i++) {
         const child = hiddenChildren[i] as HTMLElement | undefined;
         if (child) {
           itemWidthsRef.current[i] = child.offsetWidth;
         }
       }
-      const moreChild = hiddenChildren[ALL_NAV_ITEMS.length] as HTMLElement | undefined;
+      const moreChild = hiddenChildren[allNavItems.length] as HTMLElement | undefined;
       if (moreChild) {
         moreWidthRef.current = moreChild.offsetWidth;
       }
@@ -76,12 +84,12 @@ export default function CentralNavBar() {
 
       // 3. Check if all items fit without needing "More"
       let totalAllWidth = 0;
-      for (let i = 0; i < ALL_NAV_ITEMS.length; i++) {
+      for (let i = 0; i < allNavItems.length; i++) {
         totalAllWidth += (itemWidthsRef.current[i] || 90) + (i > 0 ? gap : 0);
       }
 
       if (totalAllWidth <= availableSpace) {
-        setVisibleCount(ALL_NAV_ITEMS.length);
+        setVisibleCount(allNavItems.length);
         return;
       }
 
@@ -91,7 +99,7 @@ export default function CentralNavBar() {
 
       let accumulated = 0;
       let count = 0;
-      for (let i = 0; i < ALL_NAV_ITEMS.length; i++) {
+      for (let i = 0; i < allNavItems.length; i++) {
         const itemWidth = itemWidthsRef.current[i] || 90;
         const required = (count === 0 ? itemWidth : itemWidth + gap);
         if (accumulated + required <= spaceForItems) {
@@ -121,7 +129,7 @@ export default function CentralNavBar() {
       resizeObserver.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, []);
+  }, [allNavItems]);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -138,19 +146,21 @@ export default function CentralNavBar() {
     };
   }, [isMoreOpen]);
 
-  // Close dropdown on route change
-  useEffect(() => {
+  // Close dropdown on route change without effect cascading render
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setIsMoreOpen(false);
-  }, [pathname]);
+  }
 
-  const visibleItems = useMemo(
-    () => ALL_NAV_ITEMS.slice(0, visibleCount),
-    [visibleCount]
+  const visibleItems = useMemo<NavItem[]>(
+    () => allNavItems.slice(0, visibleCount),
+    [allNavItems, visibleCount]
   );
 
-  const overflowItems = useMemo(
-    () => ALL_NAV_ITEMS.slice(visibleCount),
-    [visibleCount]
+  const overflowItems = useMemo<NavItem[]>(
+    () => allNavItems.slice(visibleCount),
+    [allNavItems, visibleCount]
   );
 
   const hasMoreActive = overflowItems.some((item) =>
@@ -166,7 +176,7 @@ export default function CentralNavBar() {
         className="pointer-events-none absolute left-0 top-0 -z-50 flex items-center gap-4 sm:gap-6 whitespace-nowrap opacity-0"
         style={{ visibility: "hidden" }}
       >
-        {ALL_NAV_ITEMS.map((item) => (
+        {allNavItems.map((item) => (
           <span
             key={item.href}
             className="px-3 py-2 text-[11px] font-mono uppercase tracking-[0.35em]"
@@ -175,7 +185,7 @@ export default function CentralNavBar() {
           </span>
         ))}
         <span className="px-3 py-2 text-[11px] font-mono uppercase tracking-[0.35em]">
-          More
+          {sharedT.nav.more}
         </span>
       </div>
 
@@ -223,7 +233,7 @@ export default function CentralNavBar() {
                     : "hover:text-aperture-blue",
                 )}
               >
-                <span>More</span>
+                <span>{sharedT.nav.more}</span>
                 <ChevronDown
                   className={joinClassNames(
                     "h-3 w-3 transition-transform duration-200",
@@ -243,7 +253,7 @@ export default function CentralNavBar() {
                 <div className="rounded-xl border border-white/10 bg-black/95 p-2 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-md">
                   <div className="px-2 py-1 mb-1 border-b border-white/10">
                     <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500">
-                      Navegación Adicional
+                      {sharedT.nav.additionalNav}
                     </p>
                   </div>
                   {overflowItems.map((item) => {
@@ -263,7 +273,6 @@ export default function CentralNavBar() {
                         )}
                       >
                         {item.label}
-                        <span className="text-xs text-zinc-500">{"//"}</span>
                       </Link>
                     );
                   })}
@@ -314,7 +323,7 @@ export default function CentralNavBar() {
                     href="/book-a-call"
                     className="flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-mono uppercase tracking-[0.1em] text-zinc-300 transition hover:bg-white/5 hover:text-aperture-blue"
                   >
-                    Contactar al desarrollador
+                    {sharedT.nav.contactDev}
                   </Link>
 
                   {user.role === "admin" && (
@@ -323,13 +332,13 @@ export default function CentralNavBar() {
                         href="/admin/actions"
                         className="flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-mono uppercase tracking-[0.1em] text-aperture-yellow transition hover:bg-white/5"
                       >
-                        Ir a panel de acciones
+                        {sharedT.nav.adminActions}
                       </Link>
                       <Link
                         href="/admin/users"
                         className="flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-mono uppercase tracking-[0.1em] text-aperture-orange transition hover:bg-white/5"
                       >
-                        Ver usuarios
+                        {sharedT.nav.viewUsers}
                       </Link>
                     </>
                   )}
@@ -339,7 +348,7 @@ export default function CentralNavBar() {
                     className="w-full mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-mono uppercase tracking-[0.1em] text-red-400 transition hover:bg-red-400/10"
                   >
                     <LogOut className="h-3 w-3" />
-                    Cerrar Sesión
+                    {sharedT.nav.signOut}
                   </button>
                 </div>
               </div>
@@ -349,7 +358,7 @@ export default function CentralNavBar() {
               href="/guestbook"
               className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 hover:text-white transition"
             >
-              Sign In
+              {sharedT.nav.signIn}
             </Link>
           )}
         </div>

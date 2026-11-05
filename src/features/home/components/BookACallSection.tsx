@@ -1,4 +1,9 @@
+"use client";
+
 import { ContactMe } from "./ContactMe";
+import { useLanguage } from "../../i18n";
+import { homeLocaleEs } from "../locales/es";
+import { homeLocaleEn } from "../locales/en";
 
 interface BookACallSectionProps {
   id?: string;
@@ -6,6 +11,9 @@ interface BookACallSectionProps {
 }
 
 export const BookACallSection = ({ id = "contact", className = "" }: BookACallSectionProps) => {
+  const { t } = useLanguage();
+  const homeT = t({ es: homeLocaleEs, en: homeLocaleEn });
+
   return (
     <section id={id} className={`relative overflow-hidden px-6 py-24 ${className}`.trim()}>
       <div className="absolute inset-0 -z-10">
@@ -19,17 +27,14 @@ export const BookACallSection = ({ id = "contact", className = "" }: BookACallSe
 
       <div className="mx-auto w-full max-w-5xl space-y-10">
         <div className="space-y-4">
-          <p className="font-mono text-xs uppercase tracking-[0.5em] text-aperture-blue">
-            Division // Booking
-          </p>
           <h2
             className="text-4xl font-black text-white sm:text-5xl"
             style={{ fontFamily: "DIN, Helvetica, Arial, sans-serif" }}
           >
-            Book a call
+            {homeT.bookACall.title}
           </h2>
           <p className="text-sm leading-7 text-zinc-300">
-            Send the mission brief and lock a slot for deeper coordination.
+            {homeT.bookACall.subtitle}
           </p>
         </div>
 

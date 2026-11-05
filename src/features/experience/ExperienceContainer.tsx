@@ -1,3 +1,5 @@
+"use client";
+
 import Aspirations from "./components/Aspirations";
 import HeroSection from "./components/ExperienceHeroSection";
 import College from "./components/Trayectory/College";
@@ -6,21 +8,24 @@ import Experience from "./components/Trayectory/ProfessionalExperience";
 import { Footer } from "../home/components/Footer";
 import { PublicationType } from "./types";
 import type { FullPublication, EducationPublication, ProjectPublication, ExperiencePublication, ExperienceCertification, ExperienceCarouselItem } from "./types";
+import { useLanguage } from "../i18n";
 
 type ExperienceContainerProps = {
   publicaciones: FullPublication[];
   certifications: ExperienceCertification[];
   carouselItems: ExperienceCarouselItem[];
+  slotsCount?: number;
 };
 
-export default function ExperienceContainer({ publicaciones, certifications, carouselItems }: ExperienceContainerProps) {
+export default function ExperienceContainer({ publicaciones, certifications, carouselItems, slotsCount }: ExperienceContainerProps) {
+  const { t } = useLanguage();
   const educationPubs = publicaciones.filter((p): p is EducationPublication => p.type === PublicationType.EDUCATION);
   const projectPubs = publicaciones.filter((p): p is ProjectPublication => p.type === PublicationType.PROJECT);
   const experiencePubs = publicaciones.filter((p): p is ExperiencePublication => p.type === PublicationType.EXPERIENCE);
 
   return (
     <main className="relative w-full overflow-hidden">
-      <HeroSection certifications={certifications} carouselItems={carouselItems} />
+      <HeroSection certifications={certifications} carouselItems={carouselItems} slotsCount={slotsCount} />
       <section id="trayectory" className="relative">
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#0a0a0c]/[0.005]">
           <video
@@ -39,10 +44,13 @@ export default function ExperienceContainer({ publicaciones, certifications, car
           {educationPubs.length === 0 && projectPubs.length === 0 && experiencePubs.length === 0 ? (
             <div className="rounded-2xl border border-aperture-yellow/20 bg-[#0b0b08]/80 p-12 text-center shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
               <p className="font-mono text-xs uppercase tracking-[0.3em] text-aperture-yellow">
-                Trayectory // Status: No Records
+                {t({ es: "Sin registros de trayectoria", en: "No trajectory records" })}
               </p>
               <p className="mt-3 text-sm text-zinc-300">
-                Actualmente no hay hitos de trayectoria ni experiencia registrados en la base de datos.
+                {t({
+                  es: "Actualmente no hay hitos de trayectoria ni experiencia registrados en la base de datos.",
+                  en: "Currently there are no milestones or experience records in the database.",
+                })}
               </p>
             </div>
           ) : (

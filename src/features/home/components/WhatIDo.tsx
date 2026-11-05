@@ -1,10 +1,18 @@
+"use client";
+
 import type { HomeService } from "../types";
+import { useLanguage } from "../../i18n";
+import { homeLocaleEs } from "../locales/es";
+import { homeLocaleEn } from "../locales/en";
 
 type WhatIDoProps = {
   services: HomeService[];
 };
 
 export const WhatIDo = ({ services }: WhatIDoProps) => {
+  const { t } = useLanguage();
+  const homeT = t({ es: homeLocaleEs, en: homeLocaleEn });
+
   const sortedServices = [...services].sort((a, b) => {
     const numA = Number(a.id);
     const numB = Number(b.id);
@@ -16,20 +24,19 @@ export const WhatIDo = ({ services }: WhatIDoProps) => {
 
   return (
     <div className="mx-auto w-full max-w-[77.76rem]">
-      <div className="flex flex-col gap-6 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.5em] text-aperture-blue">
-          Division // Capabilities
-        </p>
-        <h2 className="text-4xl font-black text-white sm:text-5xl">WHAT I DO</h2>
+      <div className="flex flex-col gap-4 text-center">
+        <h2 className="text-4xl font-black text-white sm:text-5xl">
+          {homeT.whatIDo.title}
+        </h2>
       </div>
 
       {sortedServices.length === 0 ? (
         <div className="glass-panel mx-auto mt-12 max-w-2xl rounded-2xl px-6 py-12 text-center">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-aperture-yellow">
-            Capabilities // Status: Offline
+            {homeT.whatIDo.emptyStatus}
           </p>
           <p className="mt-3 text-sm text-zinc-300">
-            Actualmente no hay servicios o capacidades registradas en esta sección.
+            {homeT.whatIDo.emptyDescription}
           </p>
         </div>
       ) : (

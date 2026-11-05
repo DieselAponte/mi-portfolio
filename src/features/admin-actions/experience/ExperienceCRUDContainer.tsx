@@ -299,7 +299,7 @@ export const ExperienceCRUDContainer = ({
             <ArrowLeft className="h-3 w-3" /> Volver a módulos
           </Link>
           <div className="text-center">
-            <p className="font-mono text-xs uppercase tracking-[0.5em] text-aperture-yellow">Admin // Experience Module</p>
+            <p className="font-mono text-xs uppercase tracking-[0.5em] text-aperture-yellow">Módulo de Experiencia</p>
             <h1 className="mt-4 text-4xl font-black text-white sm:text-5xl">GESTIÓN EXPERIENCE</h1>
           </div>
         </div>

@@ -182,7 +182,7 @@ export const EditProjectPopup = ({
         <div className="mb-6 flex items-center justify-between border-b border-aperture-gray/40 pb-4">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.3em] text-aperture-yellow">
-              Aperture Laboratories // Editar Proyecto
+              Aperture Laboratories
             </span>
             <h3 className="mt-1 text-xl font-black text-white truncate max-w-lg">
               {project.title}
