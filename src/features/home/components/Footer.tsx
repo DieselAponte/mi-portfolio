@@ -33,9 +33,9 @@ export const Footer = ({ className = "" }: FooterProps) => {
       { label: sharedT.nav.guestbook, href: "/guestbook" },
     ],
     [t({ es: "Secciones", en: "Sections" })]: [
-      { label: homeT.whatIDo.title, href: "/#what-i-do" },
-      { label: homeT.casesOfStudy.title, href: "/#cases" },
-      { label: homeT.about.tag, href: "/#about" },
+      { label: t({ es: "Servicios & Capacidades", en: "What I Do" }), href: "/#what-i-do" },
+      { label: t({ es: "Casos de Estudio", en: "Cases of Study" }), href: "/#cases" },
+      { label: t({ es: "Sobre mí", en: "About Me" }), href: "/#about" },
       { label: sharedT.nav.bookACall, href: "/book-a-call" },
     ],
     [t({ es: "Contacto", en: "Contact" })]: [
@@ -106,12 +106,9 @@ export const Footer = ({ className = "" }: FooterProps) => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-aperture-gray/40 pt-6 text-center sm:flex-row sm:text-left">
+        <div className="mt-12 border-t border-aperture-gray/40 pt-6 text-center sm:text-left">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500">
             © {currentYear} Diesel Aponte. {sharedT.footer.rights}
-          </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-600">
-            {sharedT.footer.systemStatus}
           </p>
         </div>
       </div>

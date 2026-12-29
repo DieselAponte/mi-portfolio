@@ -4,7 +4,6 @@ export const guestbookLocaleEn: GuestbookLocale = {
   header: {
     title: "Guestbook",
     subtitle: "Broadcast a message to the public system terminal.",
-    activeProtocol: "Active Protocol",
     turretStatus: "Turret Online",
     sysStatus: "Aperture Science",
   },

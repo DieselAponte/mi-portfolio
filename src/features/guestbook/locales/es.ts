@@ -2,7 +2,6 @@ export const guestbookLocaleEs = {
   header: {
     title: "Libro de Visitas",
     subtitle: "Transmite un mensaje en la terminal pública del sistema.",
-    activeProtocol: "Protocolo Activo",
     turretStatus: "Torreta Activa",
     sysStatus: "Aperture Science",
   },

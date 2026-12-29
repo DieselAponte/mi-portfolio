@@ -27,7 +27,6 @@ export const sharedLocaleEn: SharedLocale = {
   },
   footer: {
     rights: "All rights reserved",
-    systemStatus: "System Status: Operational",
     terminal: "Personal Terminal",
   },
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ImageOff } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "../../i18n";
 import { homeLocaleEs } from "../locales/es";
@@ -24,8 +25,8 @@ export const AboutMe = ({ imageUrl }: AboutMeProps) => {
         viewport={{ once: true, amount: 0.35 }}
       >
         <div className="relative">
-          <div className="glass-panel relative h-[320px] w-full overflow-hidden rounded-2xl">
-            {imageUrl ? (
+          {imageUrl ? (
+            <div className="glass-panel relative h-[320px] w-full overflow-hidden rounded-2xl">
               <div className="relative h-full w-full">
                 <Image
                   src={imageUrl}
@@ -37,14 +38,17 @@ export const AboutMe = ({ imageUrl }: AboutMeProps) => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="pointer-events-none absolute inset-3 rounded-xl border border-aperture-blue/30" />
               </div>
-            ) : (
-              <>
-                <div className="absolute inset-4 rounded-2xl border border-aperture-gray/70" />
-                <div className="absolute -left-10 top-10 h-24 w-24 rounded-full bg-aperture-blue/20 blur-2xl" />
-                <div className="absolute bottom-8 right-8 h-28 w-28 rounded-full bg-aperture-orange/20 blur-3xl" />
-              </>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="mx-auto flex aspect-square w-4/5 max-w-[320px] flex-col items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-zinc-700/60 bg-[#161618] p-4 text-center shadow-[0_12px_32px_rgba(0,0,0,0.7)] lg:mx-0">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800/80 text-zinc-500">
+                <ImageOff aria-hidden="true" className="h-5 w-5" />
+              </div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-400">
+                {t({ es: "Sin imagen disponible", en: "No image available" })}
+              </p>
+            </div>
+          )}
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.4em] text-aperture-blue">
             {homeT.about.tag}
           </p>

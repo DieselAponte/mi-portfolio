@@ -25,7 +25,6 @@ export const sharedLocaleEs = {
   },
   footer: {
     rights: "Todos los derechos reservados",
-    systemStatus: "Estado del Sistema: Operativo",
     terminal: "Terminal Personal",
   },
 };
